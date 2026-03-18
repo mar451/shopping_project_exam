@@ -19,8 +19,8 @@ class HomeScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(12),
             child: Center(
-              // BUG 8
-              child: Text(provider.total.toString()),
+              // its because the decimal number 0.00
+              child: Text(provider.total.toStringAsFixed(2)),
             ),
           )
         ],
@@ -43,8 +43,10 @@ class HomeScreen extends StatelessWidget {
             title: p.title,
             price: "${p.price} LE",
             imageUrl: p.imageUrl,
-            // BUG 9
-            onTap: () {},
+            // its because routing between two page 
+            onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context)=>ProductDetailsScreen(product: p)));
+            },
           );
         },
       ),

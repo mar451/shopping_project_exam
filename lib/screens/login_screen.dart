@@ -17,7 +17,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
-    // bug 1
+    pass.dispose();//this because the intial data aboat thr password
     email.dispose();
     super.dispose();
   }
@@ -25,8 +25,7 @@ class _LoginScreenState extends State<LoginScreen> {
   void _login() {
 
     // BUG 2 – 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
+    
 
     if (_formkey.currentState!.validate()) {
 
@@ -35,7 +34,8 @@ class _LoginScreenState extends State<LoginScreen> {
         context,
         MaterialPageRoute(builder: (context) => const HomeScreen()),
       );
-    }
+    }ScaffoldMessenger.of(context)//its must be here because the meesage must be after logging 
+        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
   }
 
   @override
@@ -67,6 +67,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     if (value == null || value.isEmpty) {
                       return 'invalid email';
                     }
+                    if(!value.contains('@'))return 'must be @ in your email';//here i put this if condition because validation obaut the email must be @
                     return null;
                   },
                   decoration: const InputDecoration(
@@ -84,8 +85,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   validator: (value) {
                     // BUG 5 
                     if (value == null || value.isEmpty) {
-                      return 'invalid email';
+                      return 'invalid password';
                     }
+                    if(value.length<6)return 'must be 6 charecter';//this condition must be leangth 6 charecter
                     return null;
                   },
                   decoration: InputDecoration(

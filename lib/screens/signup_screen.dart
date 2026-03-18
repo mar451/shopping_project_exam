@@ -53,6 +53,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   if (value == null || value.isEmpty) {
                     return "Name is required";
                   }
+                  if(value.length<6)return 'must be 6 charecter';//must be 6 charecter
                   return null;
                 },
               ),
@@ -66,6 +67,9 @@ class _SignupScreenState extends State<SignupScreen> {
                   // bug 6
                   if (value == null || value.isEmpty) {
                     return "Email is required";
+                  }
+                  if (!value.contains('@')) {
+                    return "Email is must be @";//must be in email @
                   }
 
                   return null;
@@ -93,7 +97,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 validator: (value) {
                   // bug 7
                   if (value == null || value.isEmpty) {
-                    return "Password is required";
+                    return "Password is required";//must be 6 charecter 
                   }
                   return null;
                 },
